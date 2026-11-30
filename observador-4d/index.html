@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080b14" />
+    <meta name="description" content="Fase 1: construcción matemática y visualización de un teseracto en Three.js." />
+    <title>Observador 4D — Fase 1</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Observador 4D, inicio">
+          <span class="brand-mark" aria-hidden="true">◇</span>
+          <span>OBSERVADOR <span class="brand-muted">/ 4D</span></span>
+        </a>
+        <span class="phase-tag"><span></span> FASE 01 / GEOMETRÍA</span>
+      </header>
+
+      <section class="intro" aria-labelledby="title">
+        <p class="eyebrow">MODELO MATEMÁTICO <span>—</span> HIPERCUBO 4D</p>
+        <h1 id="title">Un teseracto, <span>construido.</span></h1>
+        <p class="lead">Sus vértices nacen de todas las combinaciones de coordenadas ±1 en cuatro dimensiones. La proyección muestra esa estructura en un espacio 3D.</p>
+      </section>
+
+      <section class="visualization" aria-label="Visualización 3D del teseracto">
+        <div id="scene" class="scene"></div>
+        <div class="scene-heading"><span>01</span> PROYECCIÓN 4D → 3D</div>
+        <div class="scene-footer">GEOMETRÍA ABSTRACTA <span>·</span> SIN ESCALA FÍSICA</div>
+      </section>
+
+      <section class="readout" aria-label="Propiedades del teseracto">
+        <div class="metric"><span class="metric-value" id="vertex-count">—</span><span class="metric-label">VÉRTICES</span></div>
+        <div class="metric"><span class="metric-value" id="edge-count">—</span><span class="metric-label">ARISTAS</span></div>
+        <div class="metric explanation"><span class="metric-title">ESTRUCTURA</span><span>Dos cubos 3D conectados por las 8 aristas de la cuarta coordenada W.</span></div>
+      </section>
+
+      <section class="method" aria-label="Nota matemática">
+        <span class="method-symbol">∑</span>
+        <p><strong>Construcción:</strong> cada vértice corresponde a (x, y, z, w), con cada coordenada igual a −1 o +1. Dos vértices comparten una arista si difieren en exactamente una coordenada.</p>
+      </section>
+
+      <footer class="footer"><span>FASE 1 · CONSTRUCCIÓN MATEMÁTICA</span><span>Las dimensiones adicionales se representan mediante una proyección, no como una observación física.</span></footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

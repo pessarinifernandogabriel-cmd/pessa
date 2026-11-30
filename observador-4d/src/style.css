@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Manrope', sans-serif;
+  color: #eeeff8;
+  background: #080b14;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --muted: #898fa5;
+  --line: rgba(190, 197, 230, 0.14);
+  --mono: 'DM Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+body { min-width: 320px; min-height: 100vh; margin: 0; }
+.app-shell { width: min(1060px, calc(100% - 64px)); margin: 0 auto; }
+.topbar { height: 78px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; color: #f0effa; text-decoration: none; font-size: 11px; font-weight: 700; letter-spacing: .13em; }
+.brand-mark { color: #a99bff; font-size: 23px; }
+.brand-muted { color: var(--muted); font-weight: 500; }
+.phase-tag, .eyebrow, .scene-heading, .scene-footer, .metric-label, .metric-title, .footer { font-family: var(--mono); letter-spacing: .1em; }
+.phase-tag { display: flex; align-items: center; gap: 9px; color: #c3c6d6; font-size: 9px; }
+.phase-tag span { width: 6px; height: 6px; border-radius: 50%; background: #63e5dc; box-shadow: 0 0 12px #63e5dc; }
+.intro { padding: 55px 0 29px; }
+.eyebrow { margin: 0 0 16px; color: var(--muted); font-size: 9px; }
+.eyebrow span { color: #a99bff; margin: 0 6px; }
+h1 { margin: 0; font-size: clamp(36px, 5vw, 56px); font-weight: 500; line-height: 1.12; letter-spacing: -.055em; }
+h1 span { color: #a99bff; }
+.lead { max-width: 650px; margin: 16px 0 0; color: #a5aabd; font-size: 14px; line-height: 1.75; }
+.visualization { position: relative; height: min(52vh, 470px); min-height: 310px; overflow: hidden; border: 1px solid var(--line); border-radius: 5px; background: radial-gradient(ellipse at center, #141629 0%, #080b14 72%); }
+.scene { position: absolute; inset: 0; }
+.scene canvas { display: block; width: 100%; height: 100%; }
+.scene-heading, .scene-footer { position: absolute; z-index: 1; pointer-events: none; color: #9499ad; font-size: 9px; }
+.scene-heading { top: 20px; left: 21px; }
+.scene-heading span { color: #a99bff; margin-right: 10px; }
+.scene-footer { right: 21px; bottom: 20px; font-size: 8px; }
+.scene-footer span { color: #63e5dc; margin: 0 4px; }
+.readout { display: grid; grid-template-columns: 150px 150px 1fr; min-height: 106px; border-bottom: 1px solid var(--line); }
+.metric { display: flex; flex-direction: column; justify-content: center; gap: 7px; border-right: 1px solid var(--line); }
+.metric + .metric { padding-left: 25px; }
+.metric-value { font-size: 25px; font-weight: 500; letter-spacing: -.04em; }
+.metric-label, .metric-title { color: var(--muted); font-size: 8px; }
+.metric.explanation { gap: 8px; padding-left: 26px; border: 0; }
+.metric.explanation > span:last-child { max-width: 490px; color: #c4c6d4; font-size: 12px; line-height: 1.55; }
+.method { display: flex; align-items: flex-start; gap: 15px; padding: 23px 0; color: #9da2b5; }
+.method-symbol { color: #a99bff; font-size: 19px; }
+.method p { max-width: 790px; margin: 0; font-size: 12px; line-height: 1.7; }
+.method strong { color: #e7e6f0; font-weight: 600; }
+.footer { display: flex; justify-content: space-between; gap: 20px; padding: 17px 0 24px; border-top: 1px solid var(--line); color: #71788e; font-size: 8px; line-height: 1.6; }
+.footer span:last-child { text-align: right; letter-spacing: .04em; }
+
+@media (max-width: 600px) {
+  .app-shell { width: calc(100% - 36px); }
+  .topbar { height: 68px; }
+  .phase-tag { font-size: 8px; }
+  .intro { padding: 43px 0 24px; }
+  .lead { font-size: 13px; }
+  .visualization { height: 45vh; min-height: 290px; }
+  .readout { grid-template-columns: 1fr 1fr; min-height: 100px; }
+  .metric { padding-left: 0; }
+  .metric + .metric { padding-left: 18px; }
+  .metric.explanation { grid-column: 1 / -1; padding: 18px 0; border-top: 1px solid var(--line); }
+  .footer { flex-direction: column; gap: 5px; }
+  .footer span:last-child { text-align: left; }
+}
